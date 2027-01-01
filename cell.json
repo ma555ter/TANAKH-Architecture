@@ -1,0 +1,26 @@
+{
+  "cell": {
+    "id": "data_cell",
+    "weights": { "w_Re": 1, "w_Im": 1, "domain": "{0,1}" },
+    "state": {
+      "Psi": "w_Re * Re[Psi] + i * w_Im * Im[Psi]",
+      "S": "S0 * exp(srate * t)",
+      "phi": "omega * t + ln(S)",
+      "dphi_dS": "1 / S"
+    },
+    "closure": "Psi(t + T) = Psi(t) * exp(i * 2 * pi)",
+    "topology": "Mobius_strip",
+    "orientation": "sign(cos(u / 2))",
+    "periodicity": { "one_pass": "pi", "two_pass": "2 * pi" },
+    "projectors": { "idempotent": "w^2 = w", "orthogonal": "P_Re * P_Im = 0" },
+    "flag": { "position": "center", "fixed_point": true, "color": "arg(Psi)" },
+    "mobius_params": {
+      "u_domain": "[0, 2*pi)",
+      "v_domain": "[-1, 1]",
+      "half_twist_at": "u = pi",
+      "inversion_operator": "!i",
+      "full_cycle_deg": 720,
+      "half_cycle_deg": 360
+    }
+  }
+}

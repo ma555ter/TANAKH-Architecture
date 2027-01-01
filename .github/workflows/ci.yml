@@ -1,0 +1,24 @@
+name: TANAKH CI
+
+on: [push, pull_request]
+
+jobs:
+  rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get install -y iverilog
+      - name: Compile RTL
+        run: iverilog -o tanakh_top.vvp rtl/*.v
+      - name: Run simulation
+        run: vvp tanakh_top.vvp
+
+  simd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile SIMD filter (AVX2)
+        run: gcc -O3 -mavx2 -o simd_filter simd/simd_filter.c
+      - name: Run SIMD filter
+        run: ./simd_filter

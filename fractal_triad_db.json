@@ -1,0 +1,39 @@
+{
+  "fractal_triad_db": {
+    "physical_size_bytes": 3,
+    "logical_size_bytes": 4,
+    "bit_layout": "C = (S << 16) | (P << 8) | O",
+    "sector_parameters": {
+      "capacity_triads": 256,
+      "sector_size_bytes": 768,
+      "alignment_padding_bytes": 256,
+      "page_aligned_size_bytes": 1024,
+      "reserved_control_indices": {
+        "0x00": "NULL",
+        "0xFE": "ESCAPE_UP",
+        "0xFF": "ESCAPE_DOWN",
+        "usable_local_nodes": 253
+      }
+    },
+    "reification": {
+      "formula": "Node_{k}^{(L+1)} = R(Sector_{k}^{(L)})",
+      "global_address": "Addr_global(L, path) = sum_{d=0}^{L} (idx_d * 253^{L - d})",
+      "capacity_by_depth": {
+        "L0": "253",
+        "L1": "64,009",
+        "L2": "16,194,277",
+        "L3": "4,097,152,081"
+      }
+    },
+    "operations": {
+      "point_lookup": "O(1) = 1 чтение по Addr_base + 3*i",
+      "k_hop": "O(k * B_avg)",
+      "tombstone": "C_i <- 0x000000",
+      "compaction_threshold": "rho_null > 0.35"
+    },
+    "storage_efficiency": {
+      "bytes_per_relation": 3.0,
+      "compression_ratio": "60x (без выравнивания) / 45x (с выравниванием)"
+    }
+  }
+}

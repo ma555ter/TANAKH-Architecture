@@ -1,0 +1,24 @@
+{
+  "mobius_tape": {
+    "name": "Mobius 8-Track Symmetric-Pivot 21-Frame Punch Tape Archive",
+    "topology": "Mobius strip (720-degree full cycle, !i inversion at tick 252)",
+    "total_ticks": 504,
+    "half_cycle_equator_tick": 252,
+    "frames_count": 21,
+    "tracks_per_frame": 8,
+    "total_tape_bits": 168,
+    "rotations_per_supercycle": 24,
+    "pivot_frames_palindrome": ["0xE7", "0x7E", "0x99"],
+    "hierarchy_divisors": [504, 168, 56, 24, 21, 8, 7, 3, 1],
+    "track_to_level_mapping": [
+      { "track": "D7", "bit_index": 7, "level_period": 168, "cycles_in_504": 3 },
+      { "track": "D6", "bit_index": 6, "level_period": 56, "cycles_in_504": 9 },
+      { "track": "D5", "bit_index": 5, "level_period": 24, "cycles_in_504": 21 },
+      { "track": "D4", "bit_index": 4, "level_period": 21, "cycles_in_504": 24 },
+      { "track": "D3", "bit_index": 3, "level_period": 8, "cycles_in_504": 63 },
+      { "track": "D2", "bit_index": 2, "level_period": 7, "cycles_in_504": 72 },
+      { "track": "D1", "bit_index": 1, "level_period": 3, "cycles_in_504": 168 },
+      { "track": "D0", "bit_index": 0, "level_period": 1, "cycles_in_504": 504 }
+    ]
+  }
+}

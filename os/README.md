@@ -43,3 +43,10 @@ Expected: 0
 ## License
 
 MIT
+
+## Network
+
+- **Packet**: 24 bits (S, P, O)
+- **Transfer**: 3 cycles (T0, T1, T2)
+- **Protocol**: T0 (source), T1 (type), T2 (data)
+- **ACK**: T3 (acknowledge)

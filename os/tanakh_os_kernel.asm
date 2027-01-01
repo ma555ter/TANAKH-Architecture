@@ -410,3 +410,7 @@ hierarchical_addr:
     jmp .hier_loop
 .hier_done:
     ret
+; ============================================================
+; Network stack (from tanakh_net.asm)
+; ============================================================
+%include "tanakh_net.asm"

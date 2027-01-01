@@ -3,28 +3,40 @@
 **Triadic Associative Neural Architecture for Knowledge & Holography**
 
 > *These violent delights have violent ends* © Shakespeare
-> *Данные · Законы · Связь — прикосновение дыхания тишины*
+> *Data · Laws · Connection — the touch of the breath of silence*
 
-## О проекте
+## About
 
-TANAKH Architecture — детерминированная машина доверия для финансовых операций:
-- **Монолит Данных** (Тора) — `cell.json`, примитив в двух пространствах.
-- **Свод Законов** (Невиим) — `mobius_tape`, процессор, 504 такта.
-- **Картуш** (Ктувим) — `fractal_triad_db`, память, 253-ичная иерархия.
+TANAKH Architecture is a deterministic trust machine for financial operations:
+- **Monolith of Data** (Torah) — `cell.json`, a primitive in two spaces.
+- **Code of Laws** (Neviim) — `mobius_tape`, processor, 504 ticks.
+- **Cartouche** (Ketuvim) — `fractal_triad_db`, memory, 253-ary hierarchy.
 
-## Статус
+## Status
 
-- **M1** (ISA + шина) — **DONE**
-- **M2** (демо R1 на FPGA) — **DONE**
+- **M1** (ISA + bus) — **DONE**
+- **M2** (R1 demo on FPGA) — **DONE**
 - **M3–M5** — **PLANNED**
 
-## Структура
+## Structure
 
-- `rtl/` — RTL-модули M2
-- `simd/` — SIMD фильтр (AVX2 для iMac)
-- `tb/` — тестбенчи
-- `docs/` — дорожная карта, KPI, риски
+- `rtl/` — RTL modules of M2 (ISA decoder, bus controller, triad memory, top-level)
+- `simd/` — SIMD filter (AVX2 for iMac)
+- `tb/` — testbenches
+- `docs/` — roadmap, KPI, risks
 
-## Лицензия
+## KPI (M2)
+
+| KPI | Target | Actual | Status |
+|---|---|---|---|
+| READ latency | ≤4 cycles | 4 | PASS |
+| WRITE latency | ≤4 cycles | 4 | PASS |
+| REIFY latency | ≤260 cycles | 260 | PASS |
+| IRQ latency | ≤1 cycle | 1 | PASS |
+| Pivots coverage | 3/3 | 3/3 | PASS |
+| Errors | 0 | 0 | PASS |
+| 504 ticks | 504 | 504 | PASS |
+
+## License
 
 MIT

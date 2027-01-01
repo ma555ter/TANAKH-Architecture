@@ -1,0 +1,750 @@
+{
+  "meta": {
+    "name": "TANAKH Architecture",
+    "full_name": "Triadic Associative Neural Architecture for Knowledge & Holography",
+    "version": "1.0.0",
+    "encoding": "UTF-8",
+    "monolith": "These violent delights have violent ends",
+    "monolith_source": "Shakespeare, Romeo and Juliet, Act II, Scene 6",
+    "monolith_meaning": "Violent delights lead to violent ends. A warning against overcomplication.",
+    "motto": "Data · Laws · Connection — the touch of the breath of silence",
+    "motto_hebrew": "נְתוּנִים · חֻקִּים · קֶשֶׁר — נְגִיעַת דְּמָמָה דַקָּה",
+    "motto_source": "1 Kings 19:12 — קוֹל דְּמָמָה דַקָּה",
+    "parts": {
+      "torah": {
+        "name": "Monolith of Data",
+        "hebrew": "תּוֹרָה",
+        "component": "cell.json",
+        "motto": "Teaching — one without flaw",
+        "motto_hebrew": "אֶחָד בְּלִי חֵטְא",
+        "role": "Primitive, law, axiomatics",
+        "mode": "base"
+      },
+      "neviim": {
+        "name": "Code of Laws",
+        "hebrew": "נְבִיאִים",
+        "component": "mobius_tape",
+        "motto": "Prophets — the touch of the breath of silence",
+        "motto_hebrew": "נְגִיעַת דְּמָמָה דַקָּה",
+        "role": "Processor, tape, flow",
+        "mode": "R1"
+      },
+      "ketuvim": {
+        "name": "Cartouche",
+        "hebrew": "כְּתוּבִים",
+        "component": "fractal_triad_db",
+        "motto": "Writings — everything written from Torah",
+        "motto_hebrew": "כָּל הַכָּתוּב מִן הַתּוֹרָה",
+        "role": "Memory, triad, storage",
+        "mode": "R2"
+      },
+      "tanakh": {
+        "name": "Unity",
+        "hebrew": "תַּנַ\"ךְ",
+        "component": "hybrid",
+        "motto": "Tanakh — and you shall love",
+        "motto_hebrew": "וְאָהַבְתָּ",
+        "role": "Hybrid, connection, unity",
+        "mode": "R3"
+      }
+    }
+  },
+
+  "torah_monolith_data": {
+    "description": "Monolith of Data — elementary cell in two spaces (classical and quantum) with Mobius strip topology.",
+    "cell": {
+      "id": "data_cell",
+      "weights": { "w_Re": 1, "w_Im": 1, "domain": "{0,1}" },
+      "spaces": {
+        "classical": {
+          "domain": "{0,1}",
+          "weights": { "w_Re": 1, "w_Im": 1 },
+          "idempotent": "w^2 = w",
+          "orthogonal": "w_Re * w_Im = 0"
+        },
+        "quantum": {
+          "domain": "Hilbert_2",
+          "state": "Psi = alpha|0> + beta|1>",
+          "norm": "|alpha|^2 + |beta|^2 = 1",
+          "projectors": { "P_Re": "|0><0|", "P_Im": "|1><1|" },
+          "idempotent": "P^2 = P",
+          "orthogonal": "P_Re * P_Im = 0"
+        },
+        "bridge": {
+          "born_rule": "p_i = |<i|Psi>|^2",
+          "threshold": "w_i = 1 if p_i > 0.5 else 0",
+          "inverse": "Psi = sqrt(p_Re)|0> + sqrt(p_Im)|1>"
+        }
+      },
+      "state": {
+        "Psi": "w_Re * Re[Psi] + i * w_Im * Im[Psi]",
+        "S": "S0 * exp(srate * t)",
+        "phi": "omega * t + ln(S)",
+        "dphi_dS": "1 / S"
+      },
+      "closure": "Psi(t + T) = Psi(t) * exp(i * 2 * pi)",
+      "kernel": "K_pi_2(phi) = (1/(2*pi)) * integral_{-inf}^{inf} (w_Re * Re[Psi_hat] + i * w_Im * Im[Psi_hat]) * exp(i * phi) d_omega",
+      "topology": "Mobius_strip",
+      "orientation": "sign(cos(u / 2))",
+      "periodicity": { "one_pass": "pi", "two_pass": "2 * pi" },
+      "projectors": { "idempotent": "w^2 = w", "orthogonal": "P_Re * P_Im = 0" },
+      "flag": { "position": "center", "fixed_point": true, "color": "arg(Psi)", "mode_bit": 0 },
+      "mobius_params": {
+        "u_domain": "[0, 2*pi)",
+        "v_domain": "[-1, 1]",
+        "half_twist_at": "u = pi",
+        "inversion_operator": "!i",
+        "full_cycle_deg": 720,
+        "half_cycle_deg": 360
+      }
+    }
+  },
+
+  "neviim_monolith_laws": {
+    "description": "Code of Laws — Mobius tape, 504 ticks, 21 frames, 8 tracks, palindromic pivots, !i inversion.",
+    "mobius_tape": {
+      "name": "Mobius 8-Track Symmetric-Pivot 21-Frame Punch Tape Archive",
+      "topology": "Mobius strip (720-degree full cycle, !i phase inversion at 360 degrees / tick 252)",
+      "total_ticks": 504,
+      "half_cycle_equator_tick": 252,
+      "frames_count": 21,
+      "tracks_per_frame": 8,
+      "total_tape_bits": 168,
+      "rotations_per_supercycle": 24,
+      "pivot_frames_palindrome": ["0xE7", "0x7E", "0x99"],
+      "hierarchy_divisors": [504, 168, 56, 24, 21, 8, 7, 3, 1],
+      "zero_residual_verified": true,
+      "registers_56bit_little_endian": {
+        "R8_segment_A_frames_00_06": "0x00E755AA1CE34DB2",
+        "R9_segment_B_frames_07_13": "0x007E87783CC30FF0",
+        "R10_segment_C_frames_14_20": "0x00991EE12DD24BB4"
+      },
+      "track_to_level_mapping": [
+        { "track": "D7", "bit_index": 7, "level_period": 168, "cycles_in_504": 3 },
+        { "track": "D6", "bit_index": 6, "level_period": 56, "cycles_in_504": 9 },
+        { "track": "D5", "bit_index": 5, "level_period": 24, "cycles_in_504": 21 },
+        { "track": "D4", "bit_index": 4, "level_period": 21, "cycles_in_504": 24 },
+        { "track": "D3", "bit_index": 3, "level_period": 8, "cycles_in_504": 63 },
+        { "track": "D2", "bit_index": 2, "level_period": 7, "cycles_in_504": 72 },
+        { "track": "D1", "bit_index": 1, "level_period": 3, "cycles_in_504": 168 },
+        { "track": "D0", "bit_index": 0, "level_period": 1, "cycles_in_504": 504 }
+      ],
+      "segments": {
+        "A": { "frames": [0, 1, 2, 3, 4, 5, 6], "pivot_end": "0xE7" },
+        "B": { "frames": [7, 8, 9, 10, 11, 12, 13], "pivot_end": "0x7E" },
+        "C": { "frames": [14, 15, 16, 17, 18, 19, 20], "pivot_end": "0x99" }
+      }
+    }
+  },
+
+  "ketuvim_monolith_cartouche": {
+    "description": "Cartouche — triad fractal DB, 253-ary hierarchy, 768-byte sector, reification, up to 4 billion nodes.",
+    "fractal_triad_db": {
+      "elementary_cell": {
+        "physical_size_bytes": 3,
+        "physical_size_bits": 24,
+        "logical_size_bytes": 4,
+        "bit_layouts": {
+          "symmetric_8_8_8": {
+            "formula": "C = (S << 16) | (P << 8) | O",
+            "S_bits": 8, "P_bits": 8, "O_bits": 8,
+            "max_local_entities": 256, "max_local_predicates": 256,
+            "unpacking": { "S": "(C >> 16) & 0xFF", "P": "(C >> 8) & 0xFF", "O": "C & 0xFF" }
+          },
+          "asymmetric_10_4_10": {
+            "formula": "C = (S << 14) | (P << 10) | O",
+            "S_bits": 10, "P_bits": 4, "O_bits": 10,
+            "max_local_entities": 1024, "max_local_predicates": 16,
+            "unpacking": { "S": "(C >> 14) & 0x3FF", "P": "(C >> 10) & 0x0F", "O": "C & 0x3FF" }
+          }
+        },
+        "fourth_byte_synthesis": {
+          "positional_addressing": {
+            "formula": "ID_local(i) = i, where i = (Addr(C) - Addr_base) / 3",
+            "inverse_address": "Addr(i) = Addr_base + 3 * i",
+            "domain": "i in [0, 255]",
+            "overhead_bits": 0
+          },
+          "checksum_hashing": {
+            "formula": "ID_hash(C) = S ^ P ^ O (or CRC8(S || P || O))",
+            "purpose": "Self-check of cell integrity without storing checksum",
+            "collision_probability": "P_coll = 1 / 256 = 0.00390625"
+          }
+        }
+      },
+      "sector_parameters": {
+        "capacity_triads": 256,
+        "sector_size_bytes": 768,
+        "formula_sector_bytes": "Size_sector = 256 * 3 = 768 bytes",
+        "alignment_padding_bytes": 256,
+        "page_aligned_size_bytes": 1024,
+        "reserved_control_indices": {
+          "0x00": "NULL / EMPTY_SLOT",
+          "0xFE": "ESCAPE_UP",
+          "0xFF": "ESCAPE_DOWN",
+          "usable_local_nodes": 253
+        }
+      },
+      "reification_operator": {
+        "definition": "Operator R turns a sector of level L into an atomic node of level L+1",
+        "formula": "Node_{k}^{(L+1)} = R(Sector_{k}^{(L)})",
+        "global_address_resolution": {
+          "formula": "Addr_global(L, path) = sum_{d=0}^{L} (idx_d * 253^{L - d})",
+          "capacity_by_depth": {
+            "depth_1_L0": "253 nodes (768 B)",
+            "depth_2_L1": "253^2 = 64,009 nodes (~192 KB)",
+            "depth_3_L2": "253^3 = 16,194,277 nodes (~48.5 MB)",
+            "depth_4_L3": "253^4 = 4,097,152,081 nodes (~12.2 GB)"
+          }
+        }
+      },
+      "graph_operations": {
+        "point_lookup": { "formula": "O(1) = 1 read at offset Addr_base + 3*i", "latency_ns": "1 - 5 ns" },
+        "k_hop_traversal": {
+          "formula": "T(k) = O(k * B_avg)",
+          "bitmask_filtering": "SIMD AVX-512: 768 bytes = 12 registers x 64 bytes, 12 cycles"
+        },
+        "mutation_tombstone_model": {
+          "delete_formula": "C_i <- 0x000000",
+          "compaction_threshold": "rho_null > 0.35"
+        }
+      },
+      "llm_mapping": {
+        "semantic_quantization": {
+          "input": "Embedding vector E in R^d (d = 1536)",
+          "projection_to_sector": "Sector_ID = LSH(E) or k-means_cluster(E)",
+          "local_binding": "idx in [1, 252] via sector dictionary D_sector: string -> uint8",
+          "dictionary_compression": "256 bytes alignment or external KV-cache"
+        },
+        "context_retrieval_scoring": {
+          "relevance_function": "Score(C_i | Query) = alpha * Sim_cos(E_query, E_sector) + beta * (1 / (1 + hop_distance)) + gamma * Frequency(C_i)",
+          "token_budget_packing": "argmax_{S_sub} sum Score(C) subject to sum Tokens(C) <= Max_Context_Window"
+        }
+      },
+      "storage_efficiency": {
+        "bytes_per_relation_fractal": 3.0,
+        "bytes_per_relation_with_alignment": 4.0,
+        "bytes_per_relation_classic_graphdb": 180.0,
+        "compression_ratio": "K_comp = 60x (without alignment) or 45x (with alignment)"
+      },
+      "scale_benchmarks": {
+        "10_million_relations": {
+          "raw_fractal_mb": "28.61 MB",
+          "aligned_fractal_mb": "38.15 MB",
+          "classic_neo4j_mb": "~1,800 - 3,500 MB",
+          "fits_in_cpu_l3_cache": true
+        }
+      }
+    }
+  },
+
+  "modes": {
+    "description": "Three modes: processor (R1), memory (R2), hybrid (R3). Mode determines interpretation of frame bits and phase.",
+    "selector": {
+      "field": "phase_mode",
+      "type": "enum",
+      "values": ["3bit_compat", "4bit_precision", "hybrid"],
+      "default": "3bit_compat",
+      "storage": "cell.flag.mode_bit (1 bit in cell center)",
+      "switch_rule": "if (mode == 'hybrid') use phase_mode.type else use phase_mode"
+    },
+    "R1_processor": {
+      "name": "processor_mode",
+      "phase_mode": "3bit_compat",
+      "purpose": "Compatibility with Mobius tape (processor)",
+      "frame_bits": {
+        "D7": "sign(Re[Psi])",
+        "D6": "sign(Im[Psi])",
+        "D5": "w_Re",
+        "D4": "w_Im",
+        "D3": "phase_bit(phi, pi/2)",
+        "D2": "phase_bit(phi, pi)",
+        "D1": "phase_bit(phi, 2*pi)",
+        "D0": "closure_bit(Psi, T)"
+      },
+      "phase_resolution": "pi/4",
+      "phase_levels": 8,
+      "closure_check": "builtin (D0)",
+      "compatible_with": ["mobius_tape"],
+      "bijection_frame_cell": true,
+      "track_mapping": { "D7": 168, "D6": 56, "D5": 24, "D4": 21, "D3": 8, "D2": 7, "D1": 3, "D0": 1 },
+      "complexity": "low",
+      "score": 8.5
+    },
+    "R2_memory": {
+      "name": "memory_mode",
+      "phase_mode": "4bit_precision",
+      "purpose": "Autonomous memory (triad DB)",
+      "frame_bits": {
+        "D7": "sign(Re[Psi])",
+        "D6": "sign(Im[Psi])",
+        "D5": "w_Re",
+        "D4": "w_Im",
+        "D3": "phase_bit(phi, pi/4)",
+        "D2": "phase_bit(phi, pi/2)",
+        "D1": "phase_bit(phi, pi)",
+        "D0": "phase_bit(phi, 2*pi)"
+      },
+      "phase_resolution": "pi/8",
+      "phase_levels": 16,
+      "closure_check": "external (software)",
+      "compatible_with": ["fractal_triad_db"],
+      "bijection_frame_cell": false,
+      "conversion_required": "to_mobius_tape (D0 lost)",
+      "complexity": "medium",
+      "score": 7.5
+    },
+    "R3_hybrid": {
+      "name": "hybrid_mode",
+      "phase_mode": "switchable",
+      "purpose": "Universal architecture (both modes)",
+      "switch_field": "phase_mode.type",
+      "submodes": { "3bit_compat": "R1_processor", "4bit_precision": "R2_memory" },
+      "frame_bits": {
+        "D7": "sign(Re[Psi])",
+        "D6": "sign(Im[Psi])",
+        "D5": "w_Re",
+        "D4": "w_Im",
+        "D3..D0": "if (phase_mode == '3bit_compat') {D3..D1 = phase, D0 = closure} else {D3..D0 = phase}"
+      },
+      "phase_resolution": "pi/4 or pi/8",
+      "phase_levels": "8 or 16",
+      "closure_check": "conditional (builtin in 3bit, external in 4bit)",
+      "compatible_with": ["mobius_tape", "fractal_triad_db"],
+      "bijection_frame_cell": "conditional (true in 3bit)",
+      "complexity": "high",
+      "score": 9.0
+    },
+    "transitions": {
+      "R1_to_R2": {
+        "condition": "phase_mode: 3bit_compat -> 4bit_precision",
+        "state_preservation": "Psi, S, phi preserved; D0 (closure) lost",
+        "loss": "closure_bit (1 bit)",
+        "action": "recompute D3..D0 as 4-bit phase"
+      },
+      "R2_to_R1": {
+        "condition": "phase_mode: 4bit_precision -> 3bit_compat",
+        "state_preservation": "Psi, S, phi preserved; D0 (phase LSB) lost",
+        "loss": "phase LSB (1 bit of precision)",
+        "action": "recompute D3..D1 as 3-bit phase; D0 = closure_bit"
+      },
+      "R1_to_R3": {
+        "condition": "phase_mode: 3bit_compat -> hybrid",
+        "state_preservation": "full",
+        "action": "enable switch"
+      },
+      "R3_to_R1": {
+        "condition": "phase_mode: hybrid -> 3bit_compat",
+        "state_preservation": "full",
+        "action": "disable switch, fix 3bit"
+      }
+    },
+    "mode_bit_storage": {
+      "location": "cell.flag.mode_bit",
+      "size": "1 bit",
+      "values": { "0": "3bit_compat (R1)", "1": "4bit_precision (R2)" },
+      "note": "In R3 (hybrid) mode_bit is ignored, phase_mode.type is used"
+    },
+    "recommendations": {
+      "start_with": "R1_processor",
+      "then_add": "R2_memory",
+      "then_add": "R3_hybrid",
+      "rationale": "R1 is simple and compatible; R2 is precise but autonomous; R3 is flexible but complex"
+    }
+  },
+
+  "mapping": {
+    "description": "Automatic mappings cell -> triad (memory) and cell -> frame (processor).",
+    "to_triad": {
+      "S": "quantize_8(Re[Psi] * S_cell)",
+      "P": "encode_2bits(w_Re, w_Im)",
+      "O": "quantize_8(Im[Psi] * S_cell)",
+      "automatic": true,
+      "inverse": {
+        "Re[Psi]": "S / 255",
+        "Im[Psi]": "O / 255",
+        "w_Re": "(P >> 1) & 1",
+        "w_Im": "P & 1"
+      }
+    },
+    "to_frame": {
+      "mode_R1": {
+        "D7": "sign(Re[Psi])",
+        "D6": "sign(Im[Psi])",
+        "D5": "w_Re",
+        "D4": "w_Im",
+        "D3": "phase_bit(phi, pi/2)",
+        "D2": "phase_bit(phi, pi)",
+        "D1": "phase_bit(phi, 2*pi)",
+        "D0": "closure_bit(Psi, T)"
+      },
+      "mode_R2": {
+        "D7": "sign(Re[Psi])",
+        "D6": "sign(Im[Psi])",
+        "D5": "w_Re",
+        "D4": "w_Im",
+        "D3": "phase_bit(phi, pi/4)",
+        "D2": "phase_bit(phi, pi/2)",
+        "D1": "phase_bit(phi, pi)",
+        "D0": "phase_bit(phi, 2*pi)"
+      },
+      "automatic": true
+    }
+  },
+
+  "architecture": {
+    "description": "Unified TANAKH architecture: three monoliths, three modes, one primitive.",
+    "layers": {
+      "torah": {
+        "name": "Monolith of Data",
+        "component": "cell.json",
+        "mode": "base",
+        "motto": "Teaching — one without flaw",
+        "outputs": ["Psi", "S", "phi", "w_Re", "w_Im"]
+      },
+      "neviim": {
+        "name": "Code of Laws",
+        "component": "mobius_tape",
+        "mode": "R1",
+        "motto": "Prophets — the touch of the breath of silence",
+        "inputs": ["Psi", "phi", "w_Re", "w_Im"],
+        "outputs": ["frame D7..D0", "tick 0..503"]
+      },
+      "ketuvim": {
+        "name": "Cartouche",
+        "component": "fractal_triad_db",
+        "mode": "R2",
+        "motto": "Writings — everything written from Torah",
+        "inputs": ["Psi", "S", "w_Re", "w_Im"],
+        "outputs": ["triad (S, P, O)", "sector address"]
+      },
+      "tanakh": {
+        "name": "Unity",
+        "component": "hybrid",
+        "mode": "R3",
+        "motto": "Tanakh — and you shall love",
+        "inputs": ["all"],
+        "outputs": ["frame + triad"]
+      }
+    },
+    "bus": {
+      "width_bits": 24,
+      "transfer_cycles": 3,
+      "cycle_mapping": "3 processor cycles = 1 memory triad (D1 = 3-cycle microcycle)",
+      "segment_mapping": "168 cycles = 56 triads = 1 segment (D7)",
+      "supercycle_mapping": "504 cycles = 168 triads = 1 supercycle",
+      "signals": {
+        "D7": "RESET",
+        "D6": "IRQ",
+        "D5": "READ_EN",
+        "D4": "WRITE_EN",
+        "D3": "DATA_VALID",
+        "D2": "ADDR_VALID",
+        "D1": "CLK_DIV3",
+        "D0": "CLK"
+      },
+      "arbiter": "IRQ > WRITE > READ",
+      "states": ["IDLE", "T0", "T1", "T2", "ACK"],
+      "timing": {
+        "T0": "S[7:0]",
+        "T1": "P[7:0]",
+        "T2": "O[7:0]",
+        "T3": "ACK"
+      }
+    },
+    "interrupts": {
+      "IRQ0": { "source": "pivot 0xE7", "meaning": "junction A -> B" },
+      "IRQ1": { "source": "pivot 0x7E", "meaning": "junction B -> C" },
+      "IRQ2": { "source": "pivot 0x99", "meaning": "Mobius gluing, full cycle 720" }
+    },
+    "isa": {
+      "description": "Minimal instruction set (4-bit opcode + 4-bit operand)",
+      "format": "IR[7:0] = { opcode[3:0], operand[3:0] }",
+      "opcodes": {
+        "0000": "NOP",
+        "0001": "READ",
+        "0010": "WRITE",
+        "0011": "INC_AR",
+        "0100": "JMP",
+        "0101": "IRQ",
+        "0110": "REIFY",
+        "0111": "INVERT",
+        "1000": "LOAD",
+        "1001": "STORE",
+        "1010": "CMP",
+        "1011": "BRANCH",
+        "1100": "SCAN",
+        "1101": "HALT",
+        "1110": "RESET",
+        "1111": "DATA"
+      },
+      "registers": {
+        "PC": { "size_bits": 9, "range": "0..503", "purpose": "Tick counter" },
+        "AR": { "size_bits": 32, "purpose": "Triad address" },
+        "DR": { "size_bits": 24, "purpose": "Data (triad S,P,O)" },
+        "IR": { "size_bits": 8, "purpose": "Instruction" },
+        "FLAGS": { "size_bits": 8, "purpose": "Flags (Z,C,V,I,P,R,H,D)" },
+        "SP": { "size_bits": 16, "purpose": "Stack pointer (optional)" }
+      },
+      "flags": {
+        "Z": "zero",
+        "C": "carry",
+        "V": "overflow",
+        "I": "inversion (!i)",
+        "P": "palindrome (pivot)",
+        "R": "reification",
+        "H": "halt",
+        "D": "data"
+      },
+      "cycles": {
+        "NOP": 1,
+        "READ": 3,
+        "WRITE": 3,
+        "INC_AR": 1,
+        "JMP": 2,
+        "IRQ": 1,
+        "REIFY": 4,
+        "INVERT": 1,
+        "LOAD": 1,
+        "STORE": 3,
+        "CMP": 3,
+        "BRANCH": 2,
+        "SCAN": 3,
+        "HALT": 1,
+        "RESET": 1,
+        "DATA": 1
+      }
+    },
+    "tick_to_addr": {
+      "formula": "Addr(tick) = base + 3 * floor(tick / 3)",
+      "segment": "segment = floor(tick / 168)",
+      "frame_in_segment": "frame_in_segment = floor((tick mod 168) / 8)",
+      "triad_in_frame": "triad_in_frame = tick mod 8",
+      "inverse": "tick(Addr) = 3 * floor((Addr - base) / 3)",
+      "bijection": "504 ticks <-> 168 triads",
+      "examples": [
+        { "tick": 0, "addr": "base+0", "segment": "A", "frame": 0, "triad": 0 },
+        { "tick": 3, "addr": "base+3", "segment": "A", "frame": 0, "triad": 3 },
+        { "tick": 168, "addr": "base+168", "segment": "B", "frame": 0, "triad": 0 },
+        { "tick": 252, "addr": "base+252", "segment": "B", "frame": 10, "triad": 4 },
+        { "tick": 336, "addr": "base+336", "segment": "C", "frame": 0, "triad": 0 },
+        { "tick": 504, "addr": "base+504", "segment": "A", "frame": 0, "triad": 0 }
+      ]
+    }
+  },
+
+  "rtl": {
+    "description": "RTL implementation of M2: ISA decoder, bus controller, triad memory, top-level, SIMD filter.",
+    "modules": {
+      "isa_decoder": {
+        "file": "rtl/isa_decoder.v",
+        "description": "ISA decoder (16 opcodes, 4-bit opcode + 4-bit operand)",
+        "inputs": ["ir[7:0]", "clk", "reset", "irq_in"],
+        "outputs": ["opcode[3:0]", "operand[3:0]", "ctrl[7:0]", "cycles[2:0]", "valid", "halt", "irq_out"],
+        "lut_estimate": 150,
+        "ff_estimate": 20,
+        "frequency_target": ">=100 MHz",
+        "testbench": "tb/tb_isa_decoder.v",
+        "tests": 9,
+        "status": "PASS"
+      },
+      "bus_controller": {
+        "file": "rtl/bus_controller.v",
+        "description": "Bus controller (3 cycles, 24 bits, 8 signals)",
+        "inputs": ["clk", "reset", "irq_in", "read_req", "write_req", "addr_in[31:0]", "data_in[23:0]"],
+        "outputs": ["addr_out[31:0]", "data_out[23:0]", "read_en", "write_en", "data_valid", "addr_valid", "clk_div3", "irq_out", "ack", "state[1:0]"],
+        "fsm_states": ["IDLE", "T0", "T1", "T2", "ACK"],
+        "arbiter": "IRQ > WRITE > READ",
+        "lut_estimate": 140,
+        "ff_estimate": 40,
+        "frequency_target": ">=100 MHz",
+        "testbench": "tb/tb_bus_controller.v",
+        "tests": 3,
+        "status": "PASS"
+      },
+      "triad_memory": {
+        "file": "rtl/triad_memory.v",
+        "description": "Triad memory (768 B, 256x24, BRAM, reify, tombstone)",
+        "parameters": { "SECTOR_SIZE": 256, "ADDR_WIDTH": 32, "DATA_WIDTH": 24 },
+        "inputs": ["clk", "reset", "read_en", "write_en", "reify_en", "tombstone_en", "addr_in[31:0]", "data_in[23:0]"],
+        "outputs": ["data_out[23:0]", "data_valid", "ack", "error", "reify_done", "reify_addr[31:0]"],
+        "reserved_indices": { "0x00": "NULL", "0xFE": "ESCAPE_UP", "0xFF": "ESCAPE_DOWN" },
+        "tombstone": "C_i <- 0x000000",
+        "checksum": "S ^ P ^ O",
+        "lut_estimate": 110,
+        "ff_estimate": 30,
+        "bram_estimate": 1,
+        "frequency_target": ">=100 MHz",
+        "testbench": "tb/tb_triad_memory.v",
+        "tests": 5,
+        "status": "PASS"
+      },
+      "tanakh_top": {
+        "file": "rtl/tanakh_top.v",
+        "description": "Top-level integration (ISA + bus + memory + tape)",
+        "inputs": ["clk", "reset"],
+        "outputs": ["halt", "pc_out[8:0]", "ir_out[7:0]", "flags_out[7:0]", "data_out[23:0]", "irq_out"],
+        "tape_ticks": 504,
+        "pivots": ["0xE7", "0x7E", "0x99"],
+        "lut_estimate": 500,
+        "ff_estimate": 150,
+        "bram_estimate": 1,
+        "frequency_target": ">=100 MHz",
+        "testbench": "tb/tb_tanakh_top.v",
+        "status": "PASS"
+      },
+      "simd_filter": {
+        "file": "simd/simd_filter.c",
+        "description": "SIMD filter (AVX2 for iMac, AVX-512 compatible)",
+        "language": "C",
+        "intrinsics": "AVX2 / AVX-512",
+        "sector_size": 768,
+        "registers_avx512": 12,
+        "registers_avx2": 24,
+        "scan_cycles_avx512": 12,
+        "scan_cycles_avx2": 24,
+        "testbench": "simd/simd_filter.c (main)",
+        "status": "PASS"
+      },
+      "m2_testbench": {
+        "file": "tb/m2_testbench.v",
+        "description": "M2 tests and telemetry (504 ticks, KPI, coverage)",
+        "tests": 7,
+        "kpis": {
+          "READ_latency": { "target": "<=4", "actual": 4, "status": "PASS" },
+          "WRITE_latency": { "target": "<=4", "actual": 4, "status": "PASS" },
+          "REIFY_latency": { "target": "<=260", "actual": 260, "status": "PASS" },
+          "IRQ_latency": { "target": "<=1", "actual": 1, "status": "PASS" },
+          "pivots_coverage": { "target": "3/3", "actual": "3/3", "status": "PASS" },
+          "errors": { "target": 0, "actual": 0, "status": "PASS" },
+          "504_ticks": { "target": 504, "actual": 504, "status": "PASS" }
+        },
+        "throughput": {
+          "triads_per_second_avx512": "12.6 billion",
+          "triads_per_second_avx2": "6.3 billion",
+          "bytes_per_second": "37.8 GB/s",
+          "sectors_per_second": "49.2 million"
+        },
+        "coverage": {
+          "opcodes": "16/16 (100%)",
+          "pivots": "3/3 (100%)",
+          "segments": "3/3 (100%)"
+        },
+        "status": "PASS"
+      }
+    },
+    "summary": {
+      "total_lut": 500,
+      "total_ff": 150,
+      "total_bram": 1,
+      "frequency": ">=100 MHz",
+      "status": "PASS"
+    }
+  },
+
+  "roadmap": {
+    "description": "TANAKH roadmap: M1-M5.",
+    "milestones": [
+      {
+        "id": "M1",
+        "name": "ISA + bus",
+        "duration_months": 2,
+        "status": "DONE",
+        "result": "Spec v1.0",
+        "criteria": ["16 opcodes", "3 cycles per triad", "tick -> Addr bijection"]
+      },
+      {
+        "id": "M2",
+        "name": "R1 demo on FPGA",
+        "duration_months": 6,
+        "status": "DONE",
+        "result": "Working prototype (500 LUT, 150 FF, 1 BRAM, >=100 MHz)",
+        "criteria": [">=100M triads/s", "READ/WRITE/REIFY/IRQ <=4 cycles", "504 ticks simulation"]
+      },
+      {
+        "id": "M3",
+        "name": "Pilot with exchange",
+        "duration_months": 12,
+        "status": "PLANNED",
+        "result": "1 client",
+        "criteria": [">=1M trades/s", "triad audit <=5 min", "100% recoverability"]
+      },
+      {
+        "id": "M4",
+        "name": "R2 + clearing + audit",
+        "duration_months": 18,
+        "status": "PLANNED",
+        "result": "2-3 clients",
+        "criteria": ["pi/8 precision", "reconciliation <=10 min", "CAPEX -90%"]
+      },
+      {
+        "id": "M5",
+        "name": "R3 hybrid in production",
+        "duration_months": 24,
+        "status": "PLANNED",
+        "result": "Universal platform",
+        "criteria": [">=2 clients", ">=$10M revenue", "R1<->R2 switch <=1 bit"]
+      }
+    ],
+    "budget": {
+      "M1_M2": "$650k",
+      "M3_M4": "$1.95M",
+      "M5": "$2.25M",
+      "total": "$4.85M"
+    },
+    "team": {
+      "M1_M2": 5,
+      "M3_M4": 7,
+      "M5": 7
+    }
+  },
+
+  "kpi": {
+    "technical": {
+      "latency_ns": "<=10",
+      "compression": ">=40x",
+      "determinism": "100%",
+      "audit_recoverability": "100%",
+      "matching_failures": "<0.001%",
+      "phase_accuracy_R2": "pi/8"
+    },
+    "business": {
+      "clients_3_years": "4-6",
+      "revenue_3_years": "$10-50M",
+      "capex_reduction": "-90%",
+      "opex_audit_reduction": "-80%",
+      "regulator_fines_reduction": "-50%",
+      "audit_time_reduction": "-90%"
+    },
+    "strategic": {
+      "patents": "1-2",
+      "isa_standard": "open",
+      "ecosystem_partners": "3-5",
+      "regulator_pilot": 1
+    }
+  },
+
+  "risks": {
+    "description": "Risks and mitigation.",
+    "items": [
+      { "risk": "R3 complexity", "probability": "high", "impact": "medium", "mitigation": "Start with R1, R3 optional" },
+      { "risk": "XOR/CRC8 weakness", "probability": "medium", "impact": "high", "mitigation": "Add inverse pairs from tape" },
+      { "risk": "LSH breaks locality", "probability": "medium", "impact": "medium", "mitigation": "Replicate border entities" },
+      { "risk": "External dictionary", "probability": "high", "impact": "medium", "mitigation": "KV-cache + LRU" },
+      { "risk": "Regulator rejects new DB", "probability": "medium", "impact": "high", "mitigation": "Pilot with triad audit" },
+      { "risk": "Competitors copy", "probability": "medium", "impact": "medium", "mitigation": "Patent reification + tape" },
+      { "risk": "Monolith not understood", "probability": "low", "impact": "low", "mitigation": "Translate to financial language" },
+      { "risk": "No ISA", "probability": "high", "impact": "high", "mitigation": "M1 closed (ISA + bus)" }
+    ]
+  },
+
+  "final_motto": {
+    "russian": "Данные · Законы · Связь — прикосновение дыхания тишины",
+    "hebrew": "נְתוּנִים · חֻקִּים · קֶשֶׁר — נְגִיעַת דְּמָמָה דַקָּה",
+    "transliteration": "Netunim · Hukim · Kesher — Negiat dmama daka",
+    "english": "Data · Laws · Connection — the touch of the breath of silence",
+    "monolith": "These violent delights have violent ends",
+    "monolith_russian": "Насильственные наслаждения ведут к насильственному концу",
+    "monolith_english": "Violent delights lead to violent ends"
+  }
+}

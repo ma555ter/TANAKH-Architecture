@@ -1,8 +1,9 @@
 ; tanakh_os_kernel.asm
-; TANAKH OS — Full Kernel (x86-64, NASM, macOS)
+; TANAKH OS — Extended Kernel (x86-64, NASM, macOS)
 ; Scheduler: 504 ticks, 8 tracks, pivots 0xE7/0x7E/0x99
-; Memory: 768 bytes = 256 triads x 3 bytes
-; ISA: 16 opcodes, registers PC, AR, DR, IR, FLAGS
+; Memory: hierarchical L0-L3 (253^L nodes)
+; Syscalls: 16 opcodes (ISA)
+; Context switch: PC, AR, DR, FLAGS
 
 ; ============================================================
 ; Constants
@@ -14,6 +15,12 @@
 %define PIVOT_E7        168
 %define PIVOT_7E        336
 %define PIVOT_99        504
+
+; Hierarchy
+%define L0_CAPACITY     253
+%define L1_CAPACITY     64009
+%define L2_CAPACITY     16194277
+%define L3_CAPACITY     4097152081
 
 ; Opcodes
 %define OP_NOP          0x0
@@ -39,19 +46,23 @@
 section .data
 
     ; Scheduler
-    pc:             dq 0                ; PC (0..503)
-    tick:           dq 0                ; current tick
-    flags:          db 0                ; FLAGS (8 bits)
-    ir:             db 0                ; IR (8 bits)
-    opcode:         db 0                ; decoded opcode
-    operand:        db 0                ; decoded operand
+    pc:             dq 0
+    tick:           dq 0
+    flags:          db 0
+    ir:             db 0
+    opcode:         db 0
+    operand:        db 0
 
     ; Registers
-    ar:             dq 0                ; AR (32-bit address)
-    dr:             dq 0                ; DR (24-bit data)
+    ar:             dq 0
+    dr:             dq 0
 
-    ; Memory: 768 bytes
+    ; Memory: L0 sector
     tanakh_seg:     times SECTOR_SIZE db 0
+
+    ; Hierarchy: L1 table
+    l1_sectors:     times 4*SECTOR_SIZE db 0
+    l1_count:       dq 0
 
     ; Pivots
     pivot_e7:       db 0xE7
@@ -59,7 +70,7 @@ section .data
     pivot_99:       db 0x99
 
     ; Bus state
-    bus_state:      db 0                ; 0=IDLE, 1=T0, 2=T1, 3=T2, 4=ACK
+    bus_state:      db 0
     bus_addr:       dq 0
     bus_data:       dq 0
 
@@ -69,6 +80,13 @@ section .data
     reify_count:    dq 0
     irq_count:      dq 0
     error_count:    dq 0
+    context_switch_count: dq 0
+
+    ; Context
+    ctx_pc:         dq 0
+    ctx_ar:         dq 0
+    ctx_dr:         dq 0
+    ctx_flags:      db 0
 
     ; Exit code
     exit_code:      dq 0
@@ -79,7 +97,7 @@ section .data
 section .bss
 
     result:         resb 3
-    stack:          resb 4096
+    stack:          resb 8192
     stack_top:
 
 ; ============================================================
@@ -92,23 +110,17 @@ section .text
 ; _start: entry point
 ; ============================================================
 _start:
-    ; Initialize stack
     lea rsp, [rel stack_top]
 
-    ; Initialize scheduler
     mov qword [rel pc], 0
     mov qword [rel tick], 0
     mov byte [rel flags], 0
     mov byte [rel ir], 0
 
-    ; Initialize memory with test data
     call init_memory
-
-    ; Run scheduler loop
     call scheduler_loop
 
-    ; Exit
-    mov rax, 0x2000001                  ; sys_exit
+    mov rax, 0x2000001
     mov rdi, [rel exit_code]
     syscall
 
@@ -119,15 +131,14 @@ init_memory:
     lea rbx, [rel tanakh_seg]
     xor rcx, rcx
 .init_loop:
-    ; Triad i: S=i, P=i*2, O=i*3
     mov al, cl
-    mov [rbx], al                       ; S
+    mov [rbx], al
     mov al, cl
     shl al, 1
-    mov [rbx + 1], al                   ; P
+    mov [rbx + 1], al
     mov al, cl
     imul eax, eax, 3
-    mov [rbx + 2], al                   ; O
+    mov [rbx + 2], al
     add rbx, TRIAD_SIZE
     inc rcx
     cmp rcx, TRIAD_COUNT
@@ -140,7 +151,6 @@ init_memory:
 scheduler_loop:
     mov qword [rel tick], 0
 .loop:
-    ; Check pivots
     mov rax, [rel tick]
     cmp rax, PIVOT_E7
     je .pivot_e7
@@ -149,34 +159,28 @@ scheduler_loop:
     cmp rax, PIVOT_99
     je .pivot_99
 
-    ; Normal tick: fetch-decode-execute
     call fetch_decode_execute
 
-    ; Increment tick
     inc qword [rel tick]
     mov rax, [rel tick]
     cmp rax, TICK_MAX
     jl .loop
-
     ret
 
 .pivot_e7:
-    ; IRQ0: context switch A -> B
-    call irq_handler
+    call context_switch
     mov al, 0xE7
     mov [rel ir], al
     jmp .next_tick
 
 .pivot_7e:
-    ; IRQ1: context switch B -> C
-    call irq_handler
+    call context_switch
     mov al, 0x7E
     mov [rel ir], al
     jmp .next_tick
 
 .pivot_99:
-    ; IRQ2: Mobius gluing, reset scheduler
-    call irq_handler
+    call context_switch
     mov al, 0x99
     mov [rel ir], al
     mov qword [rel tick], 0
@@ -190,16 +194,32 @@ scheduler_loop:
     ret
 
 ; ============================================================
+; context_switch: save/restore context
+; ============================================================
+context_switch:
+    mov rax, [rel pc]
+    mov [rel ctx_pc], rax
+    mov rax, [rel ar]
+    mov [rel ctx_ar], rax
+    mov rax, [rel dr]
+    mov [rel ctx_dr], rax
+    mov al, [rel flags]
+    mov [rel ctx_flags], al
+
+    inc qword [rel context_switch_count]
+
+    mov qword [rel pc], 0
+    ret
+
+; ============================================================
 ; fetch_decode_execute: 1 tick
 ; ============================================================
 fetch_decode_execute:
-    ; Fetch: IR = memory[PC]
     lea rbx, [rel tanakh_seg]
     mov rax, [rel pc]
     mov cl, [rbx + rax]
     mov [rel ir], cl
 
-    ; Decode: opcode = IR >> 4, operand = IR & 0x0F
     mov al, cl
     shr al, 4
     mov [rel opcode], al
@@ -207,7 +227,6 @@ fetch_decode_execute:
     and al, 0x0F
     mov [rel operand], al
 
-    ; Execute: dispatch by opcode
     mov al, [rel opcode]
     cmp al, OP_NOP
     je .op_nop
@@ -233,7 +252,6 @@ fetch_decode_execute:
     ret
 
 .op_read:
-    ; READ: DR = memory[AR]
     lea rbx, [rel tanakh_seg]
     mov rax, [rel ar]
     mov cl, [rbx + rax]
@@ -242,7 +260,6 @@ fetch_decode_execute:
     ret
 
 .op_write:
-    ; WRITE: memory[AR] = DR
     lea rbx, [rel tanakh_seg]
     mov rax, [rel ar]
     mov cl, [rel dr]
@@ -251,54 +268,43 @@ fetch_decode_execute:
     ret
 
 .op_inc_ar:
-    ; INC_AR: AR += 3
     add qword [rel ar], TRIAD_SIZE
     ret
 
 .op_jmp:
-    ; JMP: PC = operand
     mov rax, [rel operand]
     mov [rel pc], rax
     ret
 
 .op_irq:
-    ; IRQ: raise interrupt
     call irq_handler
     inc qword [rel irq_count]
     ret
 
 .op_reify:
-    ; REIFY: sector -> node L+1
     call reify_sector
     inc qword [rel reify_count]
     ret
 
 .op_invert:
-    ; INVERT: !i
-    xor byte [rel flags], 0x08          ; I flag
+    xor byte [rel flags], 0x08
     ret
 
 .op_halt:
-    ; HALT: exit
     mov qword [rel exit_code], 0
     mov rax, 0x2000001
     xor rdi, rdi
     syscall
 
 ; ============================================================
-; irq_handler: pivot interrupt
+; irq_handler
 ; ============================================================
 irq_handler:
-    ; Save context
     push rax
     push rbx
     push rcx
     push rdx
-
-    ; Pivot handling: just increment IRQ count
     inc qword [rel irq_count]
-
-    ; Restore context
     pop rdx
     pop rcx
     pop rbx
@@ -306,39 +312,101 @@ irq_handler:
     ret
 
 ; ============================================================
-; reify_sector: sector -> node L+1
+; reify_sector
 ; ============================================================
 reify_sector:
-    ; Compute node address: AR + 768
     mov rax, [rel ar]
     add rax, SECTOR_SIZE
     mov [rel ar], rax
+    inc qword [rel l1_count]
     ret
 
 ; ============================================================
-; bus_transfer: 3-cycle bus transfer
+; bus_transfer
 ; ============================================================
 bus_transfer:
-    ; T0: S[7:0]
     mov byte [rel bus_state], 1
     mov al, [rel dr]
     mov [rel bus_data], al
 
-    ; T1: P[7:0]
     mov byte [rel bus_state], 2
     mov al, [rel dr]
     shr al, 8
     mov [rel bus_data], al
 
-    ; T2: O[7:0]
     mov byte [rel bus_state], 3
     mov al, [rel dr]
     shr al, 16
     mov [rel bus_data], al
 
-    ; T3: ACK
     mov byte [rel bus_state], 4
-
-    ; Return to IDLE
     mov byte [rel bus_state], 0
+    ret
+
+; ============================================================
+; syscall_handler
+; ============================================================
+syscall_handler:
+    mov al, [rel opcode]
+    cmp al, OP_NOP
+    je .sc_nop
+    cmp al, OP_READ
+    je .sc_read
+    cmp al, OP_WRITE
+    je .sc_write
+    cmp al, OP_INC_AR
+    je .sc_inc_ar
+    cmp al, OP_JMP
+    je .sc_jmp
+    cmp al, OP_IRQ
+    je .sc_irq
+    cmp al, OP_REIFY
+    je .sc_reify
+    cmp al, OP_INVERT
+    je .sc_invert
+    cmp al, OP_HALT
+    je .sc_halt
+    ret
+
+.sc_nop:
+    ret
+.sc_read:
+    call fetch_decode_execute.op_read
+    ret
+.sc_write:
+    call fetch_decode_execute.op_write
+    ret
+.sc_inc_ar:
+    call fetch_decode_execute.op_inc_ar
+    ret
+.sc_jmp:
+    call fetch_decode_execute.op_jmp
+    ret
+.sc_irq:
+    call fetch_decode_execute.op_irq
+    ret
+.sc_reify:
+    call fetch_decode_execute.op_reify
+    ret
+.sc_invert:
+    call fetch_decode_execute.op_invert
+    ret
+.sc_halt:
+    call fetch_decode_execute.op_halt
+    ret
+; ============================================================
+; hierarchical_addr: L0 -> L3
+; ============================================================
+hierarchical_addr:
+    xor rax, rax
+    xor r8, r8
+.hier_loop:
+    cmp r8, rcx
+    jge .hier_done
+    imul rax, rax, 253
+    mov r9, [rdx + r8*8]
+    add rax, r9
+    inc r8
+    jmp .hier_loop
+.hier_done:
     ret

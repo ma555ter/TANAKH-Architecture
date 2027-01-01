@@ -414,3 +414,5 @@ hierarchical_addr:
 ; Network stack (from tanakh_net.asm)
 ; ============================================================
 %include "tanakh_net.asm"
+; Shell
+%include "tanakh_shell.asm"
